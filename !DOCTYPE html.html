@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideShareHub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    main {
+      padding: 2rem;
+    }
+    section {
+      background-color: white;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .note {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RideShareHub</h1>
+    <p>Share rides, split costs, travel smarter – South India only</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Post a Ride (Verified Users Only)</h2>
+      <form>
+        <label for="from">From:</label>
+        <input type="text" id="from" name="from" required />
+
+        <label for="to">To:</label>
+        <input type="text" id="to" name="to" required />
+
+        <label for="date">Date & Time:</label>
+        <input type="datetime-local" id="date" name="date" required />
+
+        <label for="car">Car Model:</label>
+        <input type="text" id="car" name="car" required />
+
+        <label for="price">Total Price (₹):</label>
+        <input type="number" id="price" name="price" required />
+
+        <label for="verification">Verification Code:</label>
+        <input type="text" id="verification" name="verification" required />
+
+        <button type="submit">Post Ride</button>
+        <p class="note">* Only verified users can post rides. Verification required.</p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Join a Ride</h2>
+      <form>
+        <label for="search">Search Destination:</label>
+        <input type="text" id="search" name="search" placeholder="e.g., Chennai to Coimbatore" />
+
+        <label for="preferredTime">Preferred Time:</label>
+        <input type="datetime-local" id="preferredTime" name="preferredTime" />
+
+        <label for="budget">Your Budget (₹):</label>
+        <input type="number" id="budget" name="budget" />
+
+        <button type="submit">Find Rides</button>
+        <p class="note">* You’ll pay half the ride price when you join.</p>
+      </form>
+    </section>
+  </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideShareHub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>RideShareHub</h1>
+    <p>South India's trusted ride-sharing platform</p>
+  </header>
+
+  <main>
+    <section id="auth">
+      <h2>Login / Register</h2>
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <button onclick="register()">Register</button>
+    </section>
+
+    <section id="postRide" style="display:none;">
+      <h2>Post a Ride</h2>
+      <input type="text" id="from" placeholder="From" />
+      <input type="text" id="to" placeholder="To" />
+      <input type="datetime-local" id="dateTime" />
+      <input type="text" id="car" placeholder="Car Model" />
+      <input type="number" id="price" placeholder="Total Price (₹)" />
+      <button onclick="postRide()">Submit Ride</button>
+    </section>
+
+    <section>
+      <h2>Find a Ride</h2>
+      <input type="text" id="searchQuery" placeholder="e.g., Chennai to Coimbatore" />
+      <button onclick="searchRides()">Search</button>
+      <ul id="rideResults"></ul>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js"></script>
+  <script src="app.js"></script>
+<!-- admin.html -->
+<h2>Verify Users</h2>
+<input type="email" id="verifyEmail" placeholder="User Email" />
+<button onclick="verifyUser()">Verify</button>
+
+<script>
+function verifyUser() {
+  const email = document.getElementById("verifyEmail").value;
+  db.collection("users").where("email", "==", email).get().then(snapshot => {
+    snapshot.forEach(doc => {
+      db.collection("users").doc(doc.id).update({ verified: true });
+      alert("User verified!");
+    });
+  });
+}
+</script>
+</html>
+
